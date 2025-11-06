@@ -1,0 +1,102 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+
+spring:
+  application:
+    name: wishlist-bot
+
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/wishlist_bot
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      pool-name: WishlistBotPool
+
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+          order_inserts: true
+          order_updates: true
+    show-sql: false
+    open-in-view: false
+
+  # Flyway Configuration
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    clean-disabled: true
+
+  # File upload settings
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 15MB
+      enabled: true
+
+  # Jackson Configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    deserialization:
+      fail-on-unknown-properties: false
+    time-zone: Europe/Moscow
+
+  # Cache Configuration
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=300s
+
+# Telegram Bot Configuration
+telegram:
+  bot:
+    username: ${BOT_USERNAME:your_wishlist_bot}
+    token: ${BOT_TOKEN:your_bot_token_here}
+    path: /webhook
+
+# ImgBB Configuration for image storage
+imgbb:
+  api:
+    key: ${IMGBB_API_KEY:free_key_from_imgbb}
+    upload-url: https://api.imgbb.com/1/upload
+    timeout: 15000
+
+# Application specific settings
+app:
+  wishlist:
+    max-items-per-list: 200
+    max-lists-per-user: 20
+    default-page-size: 10
+
+# Logging Configuration
+logging:
+  level:
+    com.example.wishlistbot: INFO
+    org.flyway: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
