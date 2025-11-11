@@ -15,7 +15,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/wishlist_bot
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:password}
+    password: ${DB_PASSWORD:12345}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 20
@@ -28,7 +28,7 @@ spring:
   # JPA Configuration
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: create
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
@@ -73,14 +73,14 @@ spring:
 # Telegram Bot Configuration
 telegram:
   bot:
-    username: ${BOT_USERNAME:your_wishlist_bot}
-    token: ${BOT_TOKEN:your_bot_token_here}
+    username: MyWishlistAppBot
+    token: 8475056391:AAGSECo84rfenbOeyoHYlx2sElyrfWJn64E
     path: /webhook
 
 # ImgBB Configuration for image storage
 imgbb:
   api:
-    key: ${IMGBB_API_KEY:free_key_from_imgbb}
+    key: ${f1f47640ec0b11b315e3703964e0735f}
     upload-url: https://api.imgbb.com/1/upload
     timeout: 15000
 
